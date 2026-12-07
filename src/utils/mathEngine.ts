@@ -29,7 +29,7 @@ export interface LimitResult {
 }
 
 // Safe evaluation helper
-export function evaluateExpression(exprStr: string, xVal: number): number | 'Infinity' | '-Infinity' | NaN {
+export function evaluateExpression(exprStr: string, xVal: number): number | 'Infinity' | '-Infinity' {
   try {
     // Replace common syntax
     let clean = exprStr
