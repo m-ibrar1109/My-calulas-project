@@ -175,8 +175,10 @@ export function solveLimit(exprStr: string, targetInput: string, type: 'two-side
 
     if (leftLimit === 'DNE' || rightLimit === 'DNE') {
       twoSidedLimit = 'DNE';
-    } else if (leftLimit === rightLimit) {
-      twoSidedLimit = leftLimit;
+    } else if (approxEqual(leftLimit, rightLimit)) {
+      twoSidedLimit = (typeof leftLimit === 'number' && typeof rightLimit === 'number')
+        ? Number(((Number(leftLimit) + Number(rightLimit)) / 2).toFixed(4))
+        : leftLimit;
     } else if ((leftLimit === 'Infinity' || leftLimit === '-Infinity') && leftLimit === rightLimit) {
       twoSidedLimit = leftLimit;
     } else {
